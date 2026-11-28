@@ -1,8 +1,6 @@
 # Workstation
 
 [![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 [![Slurm](https://img.shields.io/badge/Slurm-Client-00599C?style=flat)](https://slurm.schedmd.com/)
 [![Singularity](https://img.shields.io/badge/Container-SingularityCE-1E88E5?style=flat)](https://sylabs.io/singularity/)
 [![Docker](https://img.shields.io/badge/Container-Docker%20CE-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
@@ -15,36 +13,6 @@ Unlike legacy versions, all scripts have been modernized for:
 * Official Sylabs SingularityCE installation with automated fakeroot for LDAP domain users;
 * Resilient NFS mounts with boot hang protection (`_netdev,nofail`).
 
----
-
-## 📁 Repository Structure
-
-```text
-workstation/
-├── Makefile                        # Main automation targets with interactive prompts
-├── README.md                       # Documentation and comprehensive installation guide
-├── config.env                      # Local node configuration variables
-├── .gitignore                      # Git ignored patterns
-├── scripts/
-│   ├── 01_setup_network.sh         # Static Netplan, hostname & passwordless sudo
-│   ├── 02_install_base.sh          # Sysctl, NFS shares, silent Kerberos/LDAP & SSHD
-│   ├── 03_install_docker.sh        # Docker CE, log rotation & reboot cleanup service
-│   ├── 04_install_singularity.sh   # Sylabs SingularityCE & domain user fakeroot setup
-│   ├── 05_custom_login_screen.sh   # GDM login screen customization (hide user list)
-│   ├── 06_install_cuda.sh          # NVIDIA drivers & CUDA Toolkit (optional if GPU)
-│   ├── 07_configure_docker_gpu_toolkit.sh # NVIDIA Container Toolkit for Docker
-│   ├── 08_install_slurm_client.sh  # SLURM client tools, munge key & sjstat
-│   └── 09_install_dev_tools.sh     # Dev tools (VS Code & Google Antigravity CLI/App)
-├── files/
-│   ├── 00-main-message             # Login welcome MOTD banner
-│   ├── 60-lps-sshd.conf            # SSH server drop-in (/etc/ssh/sshd_config.d/)
-│   ├── timesyncd.conf              # NTP configuration
-│   ├── krb5.conf                   # Kerberos client template
-│   ├── nslcd.conf                  # LDAP client template
-│   └── login-logger.sh             # PAM session audit logger script
-└── tests/
-    └── test_in_docker.sh           # Automated Docker validation suite in Ubuntu 26
-```
 
 ---
 
