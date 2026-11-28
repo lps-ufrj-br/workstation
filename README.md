@@ -1,8 +1,7 @@
-# Manual Installation and Reconfiguration Guide (Modular Scripts)
+# Workstation
 
 [![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04%20LTS-E95420?style=flat&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
+
 
 This directory contains scripts and a Makefile for **installing, updating, or reconfiguring active workstations** (physical PCs or VMs) at LPS/UFRJ running **Ubuntu 22.04, 24.04, and 26.04**.
 
@@ -11,20 +10,6 @@ Unlike legacy versions, all scripts have been modernized for:
 * Modern Netplan standard syntax (`routes: - to: default, via: ...`);
 * Official Sylabs SingularityCE installation with automated fakeroot for LDAP domain users;
 * Resilient NFS mounts with boot hang protection (`_netdev,nofail`).
-
----
-
-## 📁 Repository Structure
-
-```text
-workstation/
-├── Makefile             # Main automation targets
-├── README.md            # Documentation and instructions
-├── config.env           # Local node configuration variables
-├── files/               # Support configuration templates (PAM, SSH, GDM, MOTD)
-├── scripts/             # Modular deployment scripts (01 through 09)
-└── tests/               # Docker validation suite (tests/test_in_docker.sh)
-```
 
 ---
 
